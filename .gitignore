@@ -1,3 +1,33 @@
+# PlatformIO
 .pio
-.vscode
+.pioenvs
+.piolibdeps
+libdeps
+.clang_format
+.gcc-flags.json
+.travis.yml
+
+# VS Code
+.vscode/
+!.vscode/extensions.json
+
+# Environment / Secrets
 include/env.h
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.elf
+*.hex
+*.bin
+*.zip
+*.map
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
