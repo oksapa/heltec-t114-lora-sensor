@@ -17,12 +17,19 @@ A LoRa-enabled remote sensor node designed to monitor sea temperature, built on 
 
 *   **Framework:** Arduino (via PlatformIO)
 *   **LoRa Library:** RadioLib
+*   **LoRa Parameters:**
+    *   Frequency: 868.525 MHz
+    *   Bandwidth: 125 kHz
+    *   Spreading Factor: 12 (SF12)
+    *   Coding Rate: 4/5
+    *   Output Power: **22 dBm (Max)**
+    *   Current Limit: **140 mA (Max for SX1262)**
 *   **ADC Configuration:**
     *   Resolution: 14-bit
     *   Reference Voltage: 3.0V Internal (`AR_INTERNAL_3_0`)
     *   Sample Time: 20µs (`SAADC_CH_CONFIG_TACQ_20us`)
     *   Oversampling: Software averaging of 10 samples
-*   **Sleep Mode:** 30-minute intervals (currently implemented via `delay` with radio sleep and peripheral shutdown; full `System OFF` pending FreeRTOS integration).
+*   **Sleep Mode:** **5-minute intervals** (currently implemented via `delay` with radio sleep and peripheral shutdown; full `System OFF` pending FreeRTOS integration).
 
 ## Binary Protocol
 
@@ -36,6 +43,12 @@ Data is transmitted as a packed binary structure to minimize airtime and power u
 | `temp` | `int16_t` | Temperature in Celsius * 100 (e.g., 2550 for 25.50°C) |
 | `counter` | `uint16_t` | Incremental packet counter |
 | `mic` | `uint32_t` | Message Integrity Code (First 4 bytes of SipHash-2-4) |
+
+### Airtime & Duty Cycle
+
+*   **Total Airtime:** ~1.25 seconds per packet.
+*   **Duty Cycle:** ~0.41% (Legal limit in EU868 G1 band is 1.0%).
+*   **Min Interval (Legal):** ~126 seconds.
 
 ### Security
 
@@ -58,5 +71,5 @@ Data is transmitted as a packed binary structure to minimize airtime and power u
     *   Connect the Heltec T114 via USB.
     *   Run the `PlatformIO: Upload` task.
 
-3.  **Monitoring:**
+4.  **Monitoring:**
     *   Use the Serial Monitor (baud rate 115200) to view debug output, including sensor readings and hexadecimal packet dumps.
